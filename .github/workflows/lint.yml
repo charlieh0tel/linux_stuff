@@ -16,4 +16,14 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends shellcheck libdevice-serialport-perl libcurses-perl libexpect-perl
+      - name: Install actionlint
+        env:
+          VERSION: 1.7.12
+          SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          tgz="actionlint_${VERSION}_linux_amd64.tar.gz"
+          curl -fsSLO "https://github.com/rhysd/actionlint/releases/download/v${VERSION}/${tgz}"
+          echo "${SHA256}  ${tgz}" | sha256sum -c -
+          sudo tar -C /usr/local/bin -xzf "${tgz}" actionlint
+      - run: actionlint
       - run: make lint
