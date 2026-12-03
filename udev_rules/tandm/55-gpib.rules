@@ -1,0 +1,9 @@
+# Agilent Technologies, Inc. 82357A GPIB Interface Firmware loader
+SUBSYSTEMS=="usb", ACTION=="add", ATTRS{idVendor}=="0957", ATTRS{idProduct}=="0007", GROUP="plugdev", MODE="0660"
+# Agilent Technologies, Inc. 82357A GPIB Interface
+SUBSYSTEMS=="usb", ACTION=="add", ATTRS{idVendor}=="0957", ATTRS{idProduct}=="0107", GROUP="plugdev", MODE="0660"
+
+# Agilent Technologies, Inc. 82357B GPIB Interface Firmware loader
+SUBSYSTEMS=="usb", ACTION=="add", ATTRS{idVendor}=="0957", ATTRS{idProduct}=="0518", GROUP="plugdev", MODE="0660"
+# Agilent Technologies, Inc. 82357B GPIB Interface
+SUBSYSTEMS=="usb", ACTION=="add", ATTRS{idVendor}=="0957", ATTRS{idProduct}=="0718", GROUP="plugdev", MODE="0660"
