@@ -1,0 +1,19 @@
+# tinyPFA and tinyGTC: keep ModemManager off the ports and add stable
+# symlinks.  Numbered 70 so that 60-serial.rules has already set
+# ID_USB_INTERFACE_NUM, and so that ID_MM_DEVICE_IGNORE is set before
+# ModemManager's 77/80 rules.  Matches on product string, not serial,
+# so that a replacement unit works too.
+
+# tinyPFA (0483:5740 is the generic STM32 VCP ID, hence the product match).
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", ATTRS{product}=="tinyPFA", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="tty_tinypfa"
+
+# tinyGTC: USB device access for plugdev.  In "SCPI ONLY" mode its
+# command interface (if00) becomes USBTMC, which pyvisa-py opens
+# through the USB device rather than a tty.
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5741", ATTRS{product}=="tinyGTC", GROUP="plugdev", MODE="0660"
+
+# tinyGTC: command (if00), GPS (if02), and logging (if04) ports.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5741", ATTRS{product}=="tinyGTC", ENV{ID_MM_DEVICE_IGNORE}="1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5741", ATTRS{product}=="tinyGTC", ENV{ID_USB_INTERFACE_NUM}=="00", SYMLINK+="tty_tinygtc"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5741", ATTRS{product}=="tinyGTC", ENV{ID_USB_INTERFACE_NUM}=="02", SYMLINK+="tty_tinygtc_gps"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5741", ATTRS{product}=="tinyGTC", ENV{ID_USB_INTERFACE_NUM}=="04", SYMLINK+="tty_tinygtc_log"
