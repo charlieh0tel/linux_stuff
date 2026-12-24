@@ -1,0 +1,44 @@
+name: release
+
+# Builds every package in debian/ on each push to master and each pull
+# request; releases them on a v* tag.  apt-repo takes only a repository's
+# latest release, so every release carries every package.
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-deb:
+    uses: charlieh0tel/deb-workflows/.github/workflows/dpkg-build-deb.yml@v1
+    # Scoped to this job.  At workflow level it would also be granted to
+    # the dispatch job below, which authenticates with its own PAT and
+    # writes nothing here.
+    permissions:
+      contents: write
+    with:
+      artifact-name: linux-stuff
+
+  trigger-apt-repo:
+    needs: build-deb
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-22.04
+    steps:
+      # workflow_dispatch, not repository_dispatch: the token then needs
+      # Actions: write on apt-repo instead of Contents: write, which could
+      # push a commit to the workflow that runs with the GPG signing key.
+      - name: Trigger APT repo rebuild
+        env:
+          GH_TOKEN: ${{ secrets.APT_REPO_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::APT_REPO_TOKEN is not set; the daily apt-repo rebuild will pick up this release instead"
+            exit 0
+          fi
+          gh workflow run update-repo.yml -R charlieh0tel/apt-repo

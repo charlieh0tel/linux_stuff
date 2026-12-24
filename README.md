@@ -58,3 +58,14 @@ changed or deleted is backed up under
 sudo bin/apt-keyrings-migrate.py -n                  # show what would change
 sudo bin/apt-keyrings-migrate.py --delete-orphans --update
 ```
+
+## Packages
+
+`debian/` builds host configuration as small arch-all packages, published
+through charlieh0tel.github.io/apt-repo.  The release workflow builds them
+on every push and pull request and releases them on a `v*` tag; bump
+`debian/changelog` to the tag's version first.
+
+| Package | What it does |
+|---|---|
+| `apt-daily-throttle` | Runs `apt-daily.service` and `apt-daily-upgrade.service` at 25% of one CPU, `Nice=19` and idle IO, so their heat does not disturb a time server's oscillator |
