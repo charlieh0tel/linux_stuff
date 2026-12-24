@@ -1,0 +1,18 @@
+Source: linux-stuff
+Section: admin
+Priority: optional
+Maintainer: Christopher Hoover <ch@murgatroid.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/charlieh0tel/linux_stuff
+
+Package: apt-daily-throttle
+Architecture: all
+Depends: ${misc:Depends}, apt, systemd
+Description: Run apt's daily jobs at low priority and a quarter of a CPU
+ Adds systemd drop-ins that limit apt-daily.service and
+ apt-daily-upgrade.service to 25% of one CPU, with Nice=19 and the idle IO
+ scheduling class.  The jobs run as before, only slower, so the bursts of
+ load and heat they cause are spread out.  That matters on a time server
+ whose oscillator drifts with temperature.

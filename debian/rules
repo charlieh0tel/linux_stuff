@@ -1,0 +1,8 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# Nothing to build.  The top-level Makefile is for linting, not packaging.
+override_dh_auto_configure override_dh_auto_build override_dh_auto_test \
+override_dh_auto_install override_dh_auto_clean:
