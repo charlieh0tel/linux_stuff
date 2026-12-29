@@ -1,0 +1,91 @@
+# GNOME settings shared by every desktop, in `dconf load /` format.
+# Only deliberate choices that hold on any machine belong here; leave out
+# per-machine state (displays, scaling, device speeds) and anything that
+# equals GNOME's default.  host-HOSTNAME.dconf adds one machine's own.
+
+[org/gnome/desktop/interface]
+clock-format='12h'
+font-name='Ubuntu Sans 11'
+gtk-enable-primary-paste=true
+gtk-theme='Yaru'
+icon-theme='Yaru'
+
+[org/gnome/desktop/input-sources]
+sources=[('xkb', 'us')]
+xkb-options=@as []
+
+[org/gnome/desktop/peripherals/touchpad]
+natural-scroll=false
+tap-to-click=true
+two-finger-scrolling-enabled=true
+
+[org/gnome/desktop/privacy]
+report-technical-problems=false
+
+[org/gnome/desktop/calendar]
+show-weekdate=false
+
+[org/gnome/desktop/sound]
+allow-volume-above-100-percent=true
+
+# Never sleep on AC; on battery GNOME's default (suspend after 15 min) stands.
+[org/gnome/settings-daemon/plugins/power]
+sleep-inactive-ac-type='nothing'
+
+[org/gnome/settings-daemon/plugins/color]
+night-light-schedule-automatic=false
+
+# An entry whose app is not installed is not shown.
+[org/gnome/shell]
+favorite-apps=['org.gnome.Nautilus.desktop', 'google-chrome.desktop', 'org.gnome.Terminal.desktop', 'emacs.desktop', 'org.kicad.kicad.desktop', 'vu.b4.alsa-scarlett-gui.desktop']
+
+[org/gnome/shell/extensions/dash-to-dock]
+dash-max-icon-size=32
+dock-position='BOTTOM'
+
+[org/gnome/shell/extensions/ding]
+icon-size='small'
+start-corner='top-left'
+
+[org/gnome/nautilus/preferences]
+default-folder-viewer='list-view'
+search-filter-time-type='last_modified'
+search-view='list-view'
+
+[org/gnome/terminal/legacy]
+theme-variant='light'
+
+# The stock default profile: green on black, Solarized palette.
+[org/gnome/terminal/legacy/profiles:/:b1dcc9dd-5262-4d8d-a863-c897e6d979b9]
+background-color='rgb(0,0,0)'
+bold-color-same-as-fg=true
+bold-is-bright=true
+cursor-colors-set=false
+foreground-color='rgb(0,255,0)'
+highlight-colors-set=false
+palette=['rgb(7,54,66)', 'rgb(220,50,47)', 'rgb(133,153,0)', 'rgb(181,137,0)', 'rgb(38,139,210)', 'rgb(211,54,130)', 'rgb(42,161,152)', 'rgb(238,232,213)', 'rgb(0,43,54)', 'rgb(203,75,22)', 'rgb(88,110,117)', 'rgb(101,123,131)', 'rgb(131,148,150)', 'rgb(108,113,196)', 'rgb(147,161,161)', 'rgb(253,246,227)']
+use-theme-colors=false
+use-theme-transparency=false
+visible-name='Default'
+
+[org/gtk/settings/file-chooser]
+clock-format='12h'
+date-format='regular'
+location-mode='path-bar'
+show-hidden=false
+show-size-column=true
+show-type-column=true
+sort-column='name'
+sort-directories-first=true
+sort-order='ascending'
+type-format='category'
+
+[org/gtk/gtk4/settings/file-chooser]
+date-format='regular'
+location-mode='path-bar'
+show-size-column=true
+show-type-column=true
+sort-column='modified'
+sort-directories-first=true
+sort-order='descending'
+type-format='category'
