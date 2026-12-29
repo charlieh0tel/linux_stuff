@@ -1,1 +1,1 @@
-SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="A5041K7S", SYMLINK+="ttyUSB_k3s", MODE="660", GROUP="plugdev"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6001", ATTRS{serial}=="A5041K7S", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="ttyUSB_k3s", MODE="660", GROUP="plugdev"
