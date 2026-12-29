@@ -86,3 +86,22 @@ Only the keys in those files are read or written.
 
 Keep per-machine state out of `common.dconf`: display layout, scaling,
 device speeds and wallpaper.
+
+## Unattended sync
+
+`dotfiles.sh sync` and `gnome.sh sync` are for running from automation on
+every machine.  Each remembers, in `~/.local/state/dotfiles/`, what it last
+installed, and updates a file or key only if it is still that, or is
+untouched (a dot file identical to `/etc/skel`'s, a GNOME key unset).
+Anything else is a local change: it is left alone and reported.  `down`
+and `up` record what they install too.
+
+- One line per item: `ok`, `installed`, `updated` or `kept ... (local
+  changes)`; `-n` reports what would happen and changes nothing.
+- Exit status: 0 nothing changed, 2 something changed (or would), 1
+  failure.
+- `gnome.sh sync` writes through the user's session bus if they are logged
+  in, else through a private one.  Without dconf (a headless machine) it
+  prints `skipped` and exits 0.
+- To take the repo's version of a kept item, run `down` on that machine;
+  to take the machine's, run `up`.
