@@ -1,0 +1,6 @@
+# HP SmartClock GPS receivers, by USB serial adapter serial number.  Keep
+# ModemManager off them.
+SUBSYSTEM=="tty", ATTRS{serial}=="ABBJ9OOL", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="tty_z3801a"
+SUBSYSTEM=="tty", ATTRS{serial}=="ABBHAXK1", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="tty_58503a"
+SUBSYSTEM=="tty", ATTRS{serial}=="FMDAb2A9709", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="tty_z3817a"
+SUBSYSTEM=="tty", ATTRS{serial}=="A400C1TO", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="tty_z3817a_oncore"
