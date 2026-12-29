@@ -12,6 +12,8 @@
 set -o errexit
 set -o nounset
 set -o pipefail
+# Run the ERR trap below in functions too.
+set -o errtrace
 
 REPO="$(cd "$(dirname "$0")" && pwd)"
 readonly REPO
@@ -103,13 +105,13 @@ ensure_bus() {
 #######################################
 # Sets each key that is unset here or still holds the value last set by
 # this script; reports the others as local changes.
+# Globals:
+#   changed: set to 1 if anything changed or, when only reporting, would.
 # Arguments:
 #   Non-empty to only report.
-# Returns:
-#   2 if anything changed or, when only reporting, would.
 #######################################
 sync_keys() {
-  local dry_run=$1 rc=0 key want have
+  local dry_run=$1 key want have
   local -A base=()
   if [[ -f "${APPLIED}" ]]; then
     while IFS=$'\t' read -r key want; do
@@ -131,7 +133,7 @@ sync_keys() {
         echo "would be updated ${key}"
       fi
       applied+=("${key}"$'\t'"${want}")
-      rc=2
+      changed=1
     else
       echo "kept ${key} (local changes)"
       if [[ -v base["${key}"] ]]; then
@@ -146,7 +148,6 @@ sync_keys() {
     fi > "${APPLIED}.tmp"
     mv "${APPLIED}.tmp" "${APPLIED}"
   fi
-  return "${rc}"
 }
 
 #######################################
@@ -245,7 +246,12 @@ main() {
       if [[ -z "${dry_run}" ]]; then
         ensure_bus "$@"
       fi
+      changed=0
       sync_keys "${dry_run}"
+      # Not a function's return status: the ERR trap would turn it into 1.
+      if [[ "${changed}" -eq 1 ]]; then
+        exit 2
+      fi
       ;;
     *) usage ;;
   esac

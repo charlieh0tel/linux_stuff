@@ -3,6 +3,8 @@
 set -o errexit
 set -o nounset
 set -o pipefail
+# Run the ERR trap below in functions too.
+set -o errtrace
 
 REPO=$(cd "$(dirname "$0")" && pwd)
 # What each dot file was when last installed here, so sync can tell a file
