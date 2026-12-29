@@ -69,3 +69,20 @@ on every push and pull request and releases them on a `v*` tag; bump
 | Package | What it does |
 |---|---|
 | `apt-daily-throttle` | Runs `apt-daily.service` and `apt-daily-upgrade.service` at 25% of one CPU, `Nice=19` and idle IO, so their heat does not disturb a time server's oscillator |
+
+## GNOME settings
+
+`dotfiles/gnome.sh` keeps GNOME settings as dconf keyfiles:
+`dotfiles/gnome/common.dconf` for every desktop, and
+`dotfiles/gnome/host-HOSTNAME.dconf` for settings only one machine wants.
+Only the keys in those files are read or written.
+
+- `gnome.sh down` saves all of dconf to `~/.local/state/dotfiles/`, then
+  loads the keyfiles.  It sets keys, never resets them: a key set here but
+  absent from the files stays as it is (`dconf reset` it by hand).
+- `gnome.sh diff` lists keys whose value here differs from the files.
+- `gnome.sh up` copies this machine's values of those keys into the files.
+  To track a new setting, add its key to a file by hand first.
+
+Keep per-machine state out of `common.dconf`: display layout, scaling,
+device speeds and wallpaper.

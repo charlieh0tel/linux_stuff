@@ -1,0 +1,9 @@
+# sushi only: Alt+F12 switches the monitor's input with ddcutil.
+
+[org/gnome/settings-daemon/plugins/media-keys]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']
+
+[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0]
+binding='<Alt>F12'
+command="/usr/bin/sg i2c '/usr/bin/ddcutil setvcp 60 0x0f'"
+name='Switch Monitor Source'
