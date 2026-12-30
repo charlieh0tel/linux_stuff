@@ -1,0 +1,4 @@
+# TEAC USB floppy: the kernel's media-change polling makes the drive click
+# every few seconds.  Turn it off; a newly inserted disk then shows up only
+# when the drive is next opened.
+ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_VENDOR_ID}=="0644", ENV{ID_MODEL_ID}=="0000", ATTR{events_poll_msecs}="0"
