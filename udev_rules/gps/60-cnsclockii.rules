@@ -1,5 +1,0 @@
-# CNS Clock II GPS timing receivers.  tty_cnsclockii is any unit; the
-# serial-named links tell the units apart.  Keep ModemManager off them.
-SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{product}=="CNS Clock II", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="tty_cnsclockii"
-SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="CN5NCM7O", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="tty_cnsclockii_cn5ncm7o"
-SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{serial}=="CNQ2ILMH", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="tty_cnsclockii_cnq2ilmh"
