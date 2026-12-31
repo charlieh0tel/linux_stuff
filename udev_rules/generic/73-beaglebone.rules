@@ -1,4 +1,7 @@
-ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface",         ATTRS{idVendor}=="0403", ATTRS{idProduct}=="a6d0",         DRIVER=="", RUN+="/sbin/modprobe -b ftdi_sio"
-ACTION=="add", SUBSYSTEM=="drivers",         ENV{DEVPATH}=="/bus/usb-serial/drivers/ftdi_sio",         ATTR{new_id}="0403 a6d0"
-ACTION=="add", KERNEL=="ttyUSB*", 	ATTRS{interface}=="BeagleBone",         ATTRS{bInterfaceNumber}=="00", 	ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="beaglebone-jtag"
-ACTION=="add", KERNEL=="ttyUSB*", 	ATTRS{interface}=="BeagleBone",         ATTRS{bInterfaceNumber}=="01", 	ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="beaglebone-serial"
+# BeagleBone's FTDI JTAG/serial adapter (0403:a6d0) is not in ftdi_sio's
+# table: bind it on add.  The links and ModemManager ignore are set on every
+# event but remove, so a change event (udevadm trigger) does not drop them.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_interface", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="a6d0", DRIVER=="", RUN+="/sbin/modprobe -b ftdi_sio"
+ACTION=="add", SUBSYSTEM=="drivers", ENV{DEVPATH}=="/bus/usb-serial/drivers/ftdi_sio", ATTR{new_id}="0403 a6d0"
+ACTION!="remove", KERNEL=="ttyUSB*", ATTRS{interface}=="BeagleBone", ATTRS{bInterfaceNumber}=="00", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="beaglebone-jtag"
+ACTION!="remove", KERNEL=="ttyUSB*", ATTRS{interface}=="BeagleBone", ATTRS{bInterfaceNumber}=="01", ENV{ID_MM_DEVICE_IGNORE}="1", SYMLINK+="beaglebone-serial"
