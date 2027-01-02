@@ -1,4 +1,4 @@
-# Keep autosuspend off for devices that misbehave with 50-usb-power-save.rules:
+# Keep autosuspend off for devices that misbehave with it:
 # a Logitech Unifying receiver and a Realtek USB hub.
 ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c52b", TEST=="power/control", ATTR{power/control}="on"
 ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0bda", ATTR{idProduct}=="5411", TEST=="power/control", ATTR{power/control}="on"
