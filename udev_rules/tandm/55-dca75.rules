@@ -1,0 +1,2 @@
+# Peak Atlas DCA Pro (DCA75) component analyzer
+SUBSYSTEM=="usb", ATTR{idVendor}=="04d8", ATTR{idProduct}=="f8ca", MODE="0660", GROUP="plugdev"
