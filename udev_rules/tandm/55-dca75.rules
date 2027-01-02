@@ -1,4 +1,0 @@
-# Peak Atlas DCA Pro (DCA75) component analyzer
-SUBSYSTEM=="usb", ATTR{idVendor}=="04d8", ATTR{idProduct}=="f8ca", MODE="0660", GROUP="plugdev"
-# Its bootloader, seen during firmware updates (Microchip's stock HID bootloader ID)
-SUBSYSTEM=="usb", ATTR{idVendor}=="04d8", ATTR{idProduct}=="003c", MODE="0660", GROUP="plugdev"
